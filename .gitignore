@@ -1,0 +1,6 @@
+weights/*.pth
+data/
+__pycache__/
+*.pyc
+.venv/
+mask_out.png
