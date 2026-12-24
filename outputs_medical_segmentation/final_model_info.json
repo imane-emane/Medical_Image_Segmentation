@@ -1,0 +1,9 @@
+{
+  "project": "Medical Image Segmentation with U-Net (Kvasir-SEG)",
+  "final_version": "Pretrained ResNet34 encoder",
+  "model_kind": "resnet34",
+  "imagenet_normalize": true,
+  "img_size": 256,
+  "test_dice": 0.8683667850494384,
+  "test_iou": 0.8011017608642578
+}

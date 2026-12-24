@@ -1,0 +1,4 @@
+Version,Test Dice,Test IoU
+"Baseline U-Net (30 epochs, flips)",0.7195,0.6158
+"+ rotation, brightness, 60 epochs",0.7259,0.6215
+Pretrained ResNet34 encoder,0.8684,0.8011
