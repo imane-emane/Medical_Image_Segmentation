@@ -1,0 +1,52 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: segmentation_db
+    environment:
+      POSTGRES_DB: segmentation
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d segmentation"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ml:
+    build:
+      context: ./ml
+      dockerfile: Dockerfile
+    container_name: segmentation_ml
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: segmentation_backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/segmentation
+      ML_SERVICE_URL: http://ml:8001
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      ml:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    container_name: segmentation_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
