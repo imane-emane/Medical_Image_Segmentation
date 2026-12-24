@@ -1,0 +1,23 @@
+# ---- Web framework ----
+fastapi==0.168.1
+uvicorn[standard]==0.58.0
+python-multipart==0.0.34
+email-validator==2.4.0
+
+# ---- Validation / settings ----
+pydantic==2.14.4
+pydantic-settings==2.16.4
+
+# ---- Database (PostgreSQL) ----
+SQLAlchemy==2.1.10
+psycopg[binary]==3.3.10
+
+# ---- Image handling & ML fallback ----
+Pillow==13.0.0
+numpy==2.5.5
+
+# ---- Calls to the machine learning service ----
+httpx==0.29.0
+
+# ---- Tests ----
+pytest==9.2.0
