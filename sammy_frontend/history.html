@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <strong>Segmentation App</strong>
+    <div>
+      <a href="index.html">Analyze</a>
+      <a href="history.html" class="active">History</a>
+    </div>
+  </nav>
+
+  <main>
+    <h2>Past predictions</h2>
+    <p id="error" class="error" hidden></p>
+    <p id="loading">Loading...</p>
+    <div id="list" class="history-grid"></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>
